@@ -1,0 +1,23 @@
+kappa=0.592655  det_S=1.0380e-27  D(tau*)=1.4438e-14
+PREDICTION, independent of optical depth:  |U(tau*)| = 0.448132
+  -> normalised asymmetry A = 0.679533 * |U| ; ground truth 0.304520
+16 carrier draws per point, 60000 steps
+
+   mu_s    |U| test        +-   vs exact       sd |   |U| null |  old sign  c4 sign  U sign
+    det_i: n_in_mask=   17  sum_w=    12.58  Y_A=   0.098  Y_B=   0.123  Y_other/Y_own= 1.2645  phi_rms=5.72e-04 rad
+    det_j: n_in_mask=    7  sum_w=     4.99  Y_A=   0.001  Y_B=   0.315  Y_other/Y_own= 0.0020  phi_rms=1.03e-03 rad
+   0.05     0.45790   0.00006     +2.18%  0.00024 |    0.00400 |      7/16     9/16    9/16   (83s)
+    det_i: n_in_mask=  231  sum_w=    209.1  Y_A=   7.976  Y_B=   1.780  Y_other/Y_own= 0.2232  phi_rms=5.17e-03 rad
+    det_j: n_in_mask=  250  sum_w=    222.6  Y_A=   2.000  Y_B=   9.646  Y_other/Y_own= 0.2073  phi_rms=5.68e-03 rad
+   2.00     0.44417   0.00074     -0.88%  0.00296 |    0.00848 |      8/16     6/16    6/16   (184s)
+    det_i: n_in_mask=  505  sum_w=    458.6  Y_A=  25.451  Y_B=   4.942  Y_other/Y_own= 0.1942  phi_rms=9.23e-03 rad
+    det_j: n_in_mask=  506  sum_w=    459.9  Y_A=   3.674  Y_B=  27.589  Y_other/Y_own= 0.1332  phi_rms=9.61e-03 rad
+  10.00     0.43921   0.00291     -1.99%  0.01163 |    0.00261 |     11/16     5/16    5/16   (737s)
+    det_i: n_in_mask=  559  sum_w=    505.3  Y_A=  40.568  Y_B=   6.173  Y_other/Y_own= 0.1522  phi_rms=1.17e-02 rad
+    det_j: n_in_mask=  555  sum_w=    499.3  Y_A=   6.876  Y_B=  46.806  Y_other/Y_own= 0.1469  phi_rms=1.25e-02 rad
+  20.00     0.43544   0.00873     -2.83%  0.03492 |    0.00751 |     13/16     9/16    9/16   (1548s)
+
+READ: |U| test should sit on the prediction at EVERY depth, with a small sd.
+      |U| null should be ~0 (alpha=0 => D(tau)=0 => numerator vanishes identically).
+      'old sign' reproduces the 51/72-style bias; 'c4 sign' and 'U sign' should be ~50%
+      -- the direction is a separate, symmetry-limited question (derivation Sec 7).

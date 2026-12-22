@@ -1,0 +1,9 @@
+[project]
+name = "time-reversal-diffuse-light"
+version = "0.1.0"
+description = "Verification scripts for the draft 'Time-reversal asymmetry survives diffuse photon transport'."
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26", "scipy>=1.12", "matplotlib>=3.8"]
+
+[tool.uv]
+package = false

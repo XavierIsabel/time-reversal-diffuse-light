@@ -1,0 +1,8 @@
+stage1: epr_transport_split_rho10.npz  tag=split  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+  detector: 1668 photons | Y_A 6.773  Y_B 3.543  leakage 0.523  rho_AB -0.011  Y_host 49.46
+
+  sigma_r    phi_rms   EPR test   EPR null   difference        +-       z
+  2.0e-05      0.476    0.00563    0.00048     +0.00515   0.00099     5.2
+  1.0e-04      2.381    0.00114    0.00060     +0.00054   0.00017     3.3
+
+wrote epr_leak_split.json

@@ -1,0 +1,8 @@
+stage1: epr_transport_tight_rho10.npz  tag=tight  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+  detector: 1514 photons | Y_A 8.036  Y_B 6.138  leakage 0.764  rho_AB +0.080  Y_host 50.32
+
+  sigma_r    phi_rms   EPR test   EPR null   difference        +-       z
+  2.0e-05      0.519    0.00539    0.00043     +0.00496   0.00100     4.9
+  1.0e-04      2.594    0.00124    0.00048     +0.00076   0.00018     4.3
+
+wrote epr_leak_tight.json

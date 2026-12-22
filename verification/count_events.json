@@ -1,0 +1,17 @@
+{
+  "what": "Total scattering events per DETECTED photon, from the per-medium momentum-transfer column the sweep never read (medium 1 = host).",
+  "why": "The manuscript quoted '10^4 scattering events' and separately described Y~47 as 'a few hundred effective in-region events'. Neither was measured, and the host column was omitted from both.",
+  "date": "2026-08-21",
+  "formula": "N_events = (Y_host + Y_A + Y_B) / (1 - g),  g = 0.9",
+  "geometry": "host box 20x20x5 mm centred at origin (z in [-2.5,+2.5]); regions r=2.4 mm spheres at (-+2.5, 0, -0.1) => z in [-2.5,+2.3], TANGENT TO THE FRONT FACE; pencil source at z=-2.49; reflectance detectors r=1.5 mm at (-+2.5, 0) => source-detector separation 2.5 mm",
+  "runs": [
+    {"mu_s_host": 2.0, "mu_s_region": 20.0, "mc_steps": 480, "photons": 1500,
+     "det_i": {"n_in_mask": 26, "Y_host": 1.270, "Y_A": 8.865, "Y_B": 1.634, "Y_total": 11.769, "events_total": 118, "events_in_region": 105, "mean_opl_mm": 14.11},
+     "det_j": {"n_in_mask": 51, "Y_host": 1.403, "Y_A": 2.061, "Y_B": 7.265, "Y_total": 10.728, "events_total": 107, "events_in_region": 93, "mean_opl_mm": 12.60}},
+    {"mu_s_host": 20.0, "mu_s_region": 200.0, "mc_steps": 4800, "photons": 1200,
+     "det_i": {"n_in_mask": 69, "Y_host": 11.192, "Y_A": 29.215, "Y_B": 4.238, "Y_total": 44.644, "events_total": 446, "events_in_region": 335, "mean_opl_mm": 10.35},
+     "det_j": {"n_in_mask": 68, "Y_host": 15.000, "Y_A": 7.028, "Y_B": 49.964, "Y_total": 71.992, "events_total": 720, "events_in_region": 570, "mean_opl_mm": 14.86}}
+  ],
+  "conclusion": "At the deepest sweep point a detected photon undergoes 446 and 720 scattering events in the two masks -- NOT 10^4. Y is a lower bound at 4800 steps (docstring: Y_A 17.8 -> 24.5 -> 35.9 over 1200 -> 4800), so the converged figure is plausibly ~10^3, still an order of magnitude short. The host contributes 25-35% of the total and had never been counted.",
+  "caveat_found": "The dynamic regions are TANGENT to the front surface: zero overburden. The light never has to traverse static tissue to reach the dynamic region. This is a deliberate choice in scene()'s docstring, made for a meshing reason (avoiding mislabelling vacuum as host), and its physics consequence is not recorded anywhere in the manuscript."
+}

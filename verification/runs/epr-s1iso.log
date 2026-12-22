@@ -1,0 +1,12 @@
+stage1: epr_transport_balanced_rho10.npz  tag=balanced  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, UNPAIRED
+  detector: 1499 photons | Y_A 9.384  Y_B 0.000  leakage 0.000  rho_AB +nan  Y_host 49.41   [ISOLATED: y_b := 0]
+
+  sigma_r    phi_rms   EPR test   EPR null   difference        +-       z
+  2.0e-07      0.006    0.00046    0.00052     -0.00006   0.00006    -0.9
+  2.0e-06      0.056    0.00045    0.00056     -0.00011   0.00006    -1.8
+  2.0e-05      0.561    0.00049    0.00053     -0.00004   0.00007    -0.5
+  1.0e-04      2.803    0.00050    0.00057     -0.00007   0.00009    -0.9
+  5.0e-04     14.014    0.00047    0.00047     +0.00001   0.00007     0.1
+  2.0e-03     56.056    0.00048    0.00043     +0.00004   0.00008     0.6
+
+wrote epr_stage1_balanced_isolated.json

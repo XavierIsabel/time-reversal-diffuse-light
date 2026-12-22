@@ -1,0 +1,36 @@
+{
+  "what": "What |U| does when the overburden is LIVE TISSUE with Brownian scatterers, rather than a rigid layer moving as one.",
+  "date": "2026-08-21",
+  "supersedes_framing_of": "moving_overburden.json, which modelled the host as a third RIGID region (a bulk mode). That is the scalp-moving-with-the-pulse case, not the live-tissue case.",
+  "the_distinction": "A rigid host gives every photon the SAME displacement, so it survives the sum over photons and appears as a third component of the response vector R -- the n=3 algebra. Brownian scatterers give each photon an INDEPENDENT phase random walk over the scatterers it happened to visit, so they add no component to R at all. They make the frozen speckle phase drift, i.e. R_i and R_j become slowly-varying processes with correlation time tau_H instead of constants.",
+  "why_that_is_worse": "|U| is exact PER SPECKLE REALISATION -- for a FIXED R. The file already records that the ensemble mean of M_ij over realisations is ZERO (pooled's docstring: 8 positive / 8 negative, |mean|/sd = 0.199), because two disjoint detectors share no photon and each carries its own random speckle sign. The estimator works precisely because it never takes that average. A decorrelating overburden takes it FOR you, inside a single trace: the numerator averages K(t) toward zero while the Gram denominator stays positive and finite.",
+  "validity_check": "Frozen carrier returns |U| = 0.45201 against the closed form 0.448132 (+0.9%).",
+  "setup": "trace T = 6 s, dt = 1e-4 s, tau* = 3e-4 s, tau_c = 1e-3 s, 240 draws, leakage 0.15",
+  "decay": [
+    {"tau_H": "frozen",  "N_eff": 1,     "U_driven": 0.45201, "U_null": 0.00889, "frac_of_frozen": 1.009},
+    {"tau_H": "6 s",     "N_eff": 1,     "U_driven": 0.23921, "U_null": 0.00617, "frac_of_frozen": 0.534},
+    {"tau_H": "0.6 s",   "N_eff": 10,    "U_driven": 0.09168, "U_null": 0.00587, "frac_of_frozen": 0.205},
+    {"tau_H": "60 ms",   "N_eff": 100,   "U_driven": 0.02894, "U_null": 0.00570, "frac_of_frozen": 0.065},
+    {"tau_H": "6 ms",    "N_eff": 1000,  "U_driven": 0.01117, "U_null": 0.00516, "frac_of_frozen": 0.025},
+    {"tau_H": "1 ms",    "N_eff": 6000,  "U_driven": 0.00841, "U_null": 0.00562, "frac_of_frozen": 0.019,
+     "note": "reported in-vivo value beyond 2 mm depth in mouse brain"},
+    {"tau_H": "0.3 ms",  "N_eff": 20000, "U_driven": 0.00889, "U_null": 0.00626, "frac_of_frozen": 0.020}
+  ],
+  "mitigation_windowing": [
+    {"tau_H": "60 ms", "window_steps": 600, "U_whole_trace": 0.02891, "U_windowed": 0.25384, "null_windowed": 0.05487, "driven_over_null": 4.6},
+    {"tau_H": "6 ms",  "window_steps": 60,  "U_whole_trace": 0.01010, "U_windowed": 0.39007, "null_windowed": 0.23352, "driven_over_null": 1.7},
+    {"tau_H": "1 ms",  "window_steps": 12,  "U_whole_trace": 0.00817, "U_windowed": 0.77086, "null_windowed": 0.68808, "driven_over_null": 1.1}
+  ],
+  "findings": [
+    "NO FALSE POSITIVE. Brownian motion is reversible, so it adds no arrow, and the alpha=0 null is FLAT across five decades of tau_H (0.0089, 0.0062, 0.0059, 0.0057, 0.0052, 0.0056, 0.0063). This is signal destruction, not confounding -- the opposite of the rigid directed-host case.",
+    "SEVERE SIGNAL DESTRUCTION. |U| falls to 6.5% of its frozen value at tau_H = 60 ms and to 1.9% at 1 ms, roughly as 1/sqrt(N_eff) with N_eff = T/tau_H, and then floors on the null. At anomaly A6's measured 1 ms the driven medium gives 0.0084 against a null of 0.0056 -- a factor 1.5, where the frozen carrier gives a factor 50. The measurement is gone.",
+    "WINDOWING RECOVERS IT, BUT ONLY WHILE tau_H >> tau_c. Cutting the trace into windows shorter than tau_H and pooling |U| per window -- the same per-realisation discipline the estimator was built on, with nature supplying the draws -- restores 0.254 of 0.452 at tau_H = 60 ms, with driven/null = 4.6. At 6 ms the ratio is 1.7 and at 1 ms it is 1.1, because short windows inflate BOTH driven and null equally (finite-window bias in a ratio of noisy moments). A large |U| from a short window means nothing without its matched null.",
+    "THE REQUIREMENT IS tau_H >> tau_c, NOT tau_H >> tau*. Sampling faster does not help: within one coherence window the number of INDEPENDENT samples is ~tau_H/tau_c, set by the dynamics' own correlation time, not by the sampling rate. With tau_c = 1 ms in the testbed and A6 reporting tau_H < 1 ms beyond 2 mm depth, the ratio is at or below 1."
+  ],
+  "consequences": [
+    "The deep sweep's headline result is measured with a perfectly frozen overburden and is therefore an upper bound. The 'live overburden' axis is untouched by every run to date, and it is a SEPARATE axis from the geometric one just closed.",
+    "It sharpens what a real instrument needs: path-length gating on the `opl` already recorded, or a short-separation reference channel, or interferometric detection -- anything that suppresses the overburden's contribution to the carrier rather than to the response.",
+    "In-vivo speckle decorrelation becomes a direct, quantified threat to the estimator, with a measured degradation curve."
+  ],
+  "limits": "Linear order. The carrier decorrelation is modelled as a stationary AR(1) vector process for R_i(t), R_j(t) with correlation time tau_H, which captures both effects that matter (suppression of the lag-tau* cross term, and averaging over carriers within the trace) but is a model of the speckle decorrelation rather than a photon-level simulation of it. R_i and R_j are taken to decorrelate independently, which is right for disjoint detector masks. Not yet run on real transport with a dynamic host medium."
+}

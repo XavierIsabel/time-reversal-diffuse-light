@@ -1,0 +1,22 @@
+{
+  "what": "What |U| does when the OVERBURDEN moves, i.e. when the static host becomes a third dynamical region.",
+  "date": "2026-08-21",
+  "method": "Synthetic, at linear order. The master identity says transport enters ONLY through the response vectors R_i, R_j, so prescribing R directly tests the n=3 algebra without spending a photon. 200000 steps, 600 speckle draws, leakage 0.15, pooled as sum|M-|/sum sqrt(Gram) per the file's own heavy-tail rule.",
+  "validity_check": "At h=0 the host is frozen, n=2 is restored, and |U| returns 0.44700 against the closed form 0.448132 (-0.25%). The harness is sound.",
+  "h_definition": "h = |R_H| / |R_own|, the overburden's response magnitude next to the region's. h=0 is the frozen host every deep run so far assumed.",
+  "h_values": [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0],
+  "cases": {
+    "null_alpha0_host_independent":      [0.00051, 0.00114, 0.00196, 0.00233, 0.00281, 0.00279, 0.00301],
+    "dilute_alpha0.8_host_independent":  [0.44700, 0.37438, 0.28490, 0.19454, 0.10002, 0.05019, 0.02669],
+    "revcoup_alpha0.8_host_0.8xA_instant":[0.44700, 0.40939, 0.36489, 0.30714, 0.26035, 0.24246, 0.24331],
+    "FALSE_alpha0_host_0.8xA_LAGGED":    [0.00051, 0.08179, 0.13980, 0.19816, 0.21700, 0.25341, 0.24775]
+  },
+  "findings": [
+    "A reversible, INDEPENDENT moving overburden does not fake an arrow -- the alpha=0 null stays at 0.0005-0.003 for every h. But it dilutes hard, and the decay is 1/h for large h exactly as Cauchy-Binet predicts (0.1945, 0.1000, 0.0502, 0.0267 at h=1,2,4,8 -- successive ratios 1.94, 1.99, 1.88). Same mechanism as the within-region-flow dilution already recorded in section 4.4.",
+    "A moving overburden that is CORRELATED with a region but not directed (d_AH = 0) dilutes far LESS, saturating near 0.24 instead of falling as 1/h. Both detectors end up measuring nearly the same coordinate, so the Gram denominator collapses along with the numerator and the ratio stays finite. Non-obvious, and it means 'the host moves a lot' is not by itself a prediction of how much signal is lost -- it depends on whether the host's motion is shared with the regions.",
+    "A DIRECTED overburden manufactures an arrow. With alpha = 0 -- no A->B coupling whatsoever -- a host lagged off region A gives |U| = 0.198 at h=1 and ~0.25 beyond. This is a true false positive, not a sensitivity cost.",
+    "THE CROSSOVER IS AT h ~ 1, AND IT IS EXACT. At h=1 the genuine driven medium gives 0.19454 and the fully undriven medium with a directed overburden gives 0.19816 -- indistinguishable. Beyond h=1 the false signal EXCEEDS the true one (ratio true/false: 4.6, 2.0, 0.98, 0.46, 0.20, 0.11 across h = 0.25 -> 8). One detector pair cannot separate them: with n=3 the antisymmetric part has 3 entries and a pair returns one number per lag."
+  ],
+  "operating_point": "At rho = 20-30 mm most momentum transfer happens in the overburden, so the honest operating point is h >= 1, not h = 0 -- i.e. at or past the crossover. NOT YET MEASURED: R depends on the SPREAD of sqrt(Y_r) across a detector's photons, not its mean, so h cannot be read off the Y_host/Y_own ratios already printed. Adding std_p(sqrt(Y_{r,p})) per medium to `yield_report` would convert this from an argument into a number, and is the single cheapest thing that would pin the severity.",
+  "limits": "Linear order only (exact to O(phi_rms^2) ~ 3e-5 at the operating point). Prescribed Gaussian R rather than R from transport -- legitimate because a moving host cannot change R, which depends on static path properties, but it means the h axis is a parameter here rather than a measurement. beta = 0.8 for the directed host, matched to alpha = 0.8, so the false-positive comparison is like-for-like."
+}

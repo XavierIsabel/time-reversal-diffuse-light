@@ -1,0 +1,8 @@
+stage1: epr_transport_offset_rho10.npz  tag=offset  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+  detector: 1642 photons | Y_A 7.425  Y_B 2.985  leakage 0.402  rho_AB +0.040  Y_host 50.55
+
+  sigma_r    phi_rms   EPR test   EPR null   difference        +-       z
+  2.0e-05      0.499    0.01189    0.00047     +0.01143   0.00323     3.5
+  1.0e-04      2.493    0.00188    0.00051     +0.00137   0.00039     3.5
+
+wrote epr_leak_offset.json

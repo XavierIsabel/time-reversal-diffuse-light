@@ -1,0 +1,12 @@
+decompose: epr_transport_balanced_rho10.npz  tag=balanced  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+  detector: 1499 photons | Y_A 9.384  Y_B 5.456  leakage 0.581  rho_AB -0.003  Y_host 49.41
+  sigma_r = 2.0e-06 -> phi_rms = 0.056 rad, carrier ar1, 24 traces
+
+    tau_H  |<R>|/froz  sqrt(t/T)  ||<G>||/froz   <R>/rms   <G>/rms |   EPR full    EPR lin   EPR quad   resid
+   frozen      1.0000     1.0000        1.0000    1.0000    1.0000 |   +0.00255   -0.00000   +0.01661  0.0222
+    60 ms      0.0799     0.0775        0.0766    0.0692    0.0664 |   +0.00000   -0.00003   -0.00002  0.0017
+     6 ms      0.0303     0.0245        0.0261    0.0256    0.0220 |   +0.00003   +0.00002   +0.00000  0.0017
+   0.6 ms      0.0091     0.0077        0.0079    0.0078    0.0067 |   +0.00005   +0.00004   +0.00002  0.0017
+  0.06 ms      0.0031     0.0024        0.0041    0.0026    0.0035 |   +0.00005   +0.00005   -0.00001  0.0017
+
+wrote epr_decompose_balanced_phi0.056.json

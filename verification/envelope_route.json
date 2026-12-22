@@ -1,0 +1,31 @@
+{
+  "what": "Does the arrow survive a fully decorrelating speckle if it is read off the ENVELOPE (a per-window mobility index) instead of the raw intensity?",
+  "date": "2026-08-21",
+  "why": "brownian_overburden.json showed a live overburden destroys the raw two-detector estimator, because two-detector cross-correlations have ZERO ensemble mean over speckle realisations and therefore need a frozen carrier. Real tissue decorrelates in ~10-100 us at clinical separations while the physiology lives at 0.1-1 s, so the raw route is asked to hold a carrier still for 10^3-10^5 decorrelation times.",
+  "model": "Field-level, NOT linearised -- deliberately outside the Gram estimator's regime. E_d(t) = sum_p sqrt(w_p) exp(i[psi_p + phi_p(t)]) with phi_p a random walk whose STEP VARIANCE is set by the mobility of the region photon p samples. Regional mobilities m_A, m_B are slow log-normal OU with a directed lagged coupling A -> B: the arrow lives in the MOBILITY, which is what tissue offers, not in a rigid displacement shared by every scatterer. Carrier decorrelates ~2000x within one physiological correlation time.",
+  "correction": "A FIRST SINGLE-SEED RUN SHOWED envelope driven 0.037 vs null 0.0067 and was reported as a 5.5x separation. That was wrong -- at 8 independent realisations it collapsed to 1.2 s.e. Same failure mode as the 2026-08-14 |U| excess: one realisation per condition is not a result. The corrected conclusion below comes from the SNR map, not from the field simulation.",
+  "results_8_realisations_2500_windows": {
+    "raw_window_intensity": {"driven": 0.01853, "driven_sem": 0.00324, "null": 0.03581, "null_sem": 0.00935, "separation_se": -1.7},
+    "mobility_index_envelope": {"driven": 0.04182, "driven_sem": 0.02050, "null": 0.01649, "null_sem": 0.00303, "separation_se": 1.2}
+  },
+  "ground_truth": "Asymmetry of the mobility processes themselves, before any optics: 0.435 +- 0.011 at 2500 windows (analytic estimate 0.39), against a null noise floor of 0.041 +- 0.011. The signal is fully present; the optics dilutes it, and in this toy dilutes it to the noise floor.",
+  "snr_map": {
+    "note": "Bypasses the optics: true mobility plus independent measurement noise at controlled SNR = sd_signal/sd_noise, which is the one quantity a real instrument controls. Separation in s.e. between driven and null over 8 realisations.",
+    "2500_windows":  {"inf": 36.6, "3.0": 44.5, "1.0": 33.2, "0.5": 12.2, "0.33": 5.7, "0.2": 1.6},
+    "40000_windows": {"inf": 112.8, "3.0": 118.6, "1.0": 120.9, "0.5": 66.5, "0.33": 39.9, "0.2": 21.1},
+    "amplitude_retained_vs_perfect": {"3.0": 0.93, "1.0": 0.62, "0.5": 0.34, "0.33": 0.21, "0.2": 0.11}
+  },
+  "findings": [
+    "THE RAW TWO-DETECTOR ROUTE IS DESTROYED, as predicted. At 8 realisations the driven medium's raw asymmetry (0.0185 +- 0.0032) sits BELOW its null (0.0358 +- 0.0094). Not diluted -- uninformative.",
+    "THE ARROW IS FULLY PRESENT IN THE ENVELOPE. Ground-truth mobility asymmetry is 0.41. Nothing about a decorrelating carrier removes it, because a per-window mobility index is a single-detector, self-normalised, non-zero-mean quantity -- the speckle average has already been taken inside it.",
+    "THE COST IS DILUTION, AND IT IS QUANTIFIED, NOT FATAL. Measured amplitude scales roughly as SNR^2/(1+SNR^2) in per-window mobility SNR: 0.93 of the ideal at SNR 3, 0.62 at 1, 0.21 at 0.33, 0.11 at 0.2. This toy's effective SNR is ~0.2, which is why its field simulation could not resolve the effect at 2500 windows.",
+    "DETECTION IS RECOVERABLE BY MEASUREMENT TIME. At SNR 0.2 -- the worst case tested -- 40000 windows give 21 s.e. separation. At SNR 1.0, 2500 windows give 33 s.e. The requirement is a photon/window budget and a duration, both ordinary engineering quantities, not a new physical obstruction."
+  ],
+  "what_this_changes": [
+    "It moves the observable. The Gram estimator's per-realisation exactness solves a problem that only EXISTS in the frozen-carrier regime; with a live overburden that regime is unavailable at physiological lags. The envelope route needs its own derivation, in which the transport response is a POSITIVE mixing matrix rather than a sign-random scalar -- a cleaner unmixing problem, but a different one.",
+    "It does NOT invalidate the deep sweep or the Gram derivation. Those are correct in their regime, and the regime is phi_rms << 1 rad. Worth noting the estimator's linear-phase limit and its frozen-carrier limit are the SAME physical condition: speckle decorrelates precisely when accumulated phase reaches ~1 rad.",
+    "The single-detector ordinal-EPR route of section 7 is untouched by the zero-ensemble-mean problem, for the same reason the envelope route is: it is a single-detector statistic.",
+    "Per-window mobility SNR (and so the photon budget of the detector array) is now the quantity that decides feasibility."
+  ],
+  "limits": "Toy field model: 150 photons/detector, 160-step windows, a single g2 lag as the mobility probe -- far poorer than a real DCS index, which is why its effective SNR is ~0.2. No photon transport, no real geometry, no leakage inversion. The SNR map assumes independent Gaussian measurement noise; the g2-based estimator is heavier-tailed than that (one of 8 driven seeds returned 0.184 against a mean of 0.042)."
+}

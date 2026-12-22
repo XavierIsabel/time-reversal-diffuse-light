@@ -1,0 +1,19 @@
+mitigate: epr_transport_balanced_rho10.npz  tag=balanced  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+  detector: 1499 photons | Y_A 9.384  Y_B 5.456  leakage 0.581  rho_AB -0.003  Y_host 49.41
+  sigma_r = 2.0e-05 -> phi_rms = 0.561 rad, carrier ar1
+
+     tau_H  highpass      ms   EPR test   EPR null   difference        +-       z
+    frozen         0     0.0    0.00873    0.00052     +0.00822   0.00192     4.3
+    frozen        11     1.1    0.00440    0.00036     +0.00403   0.00102     4.0
+    frozen        51     5.1    0.00851    0.00050     +0.00802   0.00192     4.2
+    frozen       201    20.1    0.00859    0.00052     +0.00807   0.00194     4.2
+     60 ms         0     0.0    0.00048    0.00055     -0.00007   0.00006    -1.2
+     60 ms        11     1.1    0.00049    0.00053     -0.00004   0.00005    -0.6
+     60 ms        51     5.1    0.00046    0.00053     -0.00007   0.00008    -0.9
+     60 ms       201    20.1    0.00050    0.00054     -0.00004   0.00006    -0.6
+      6 ms         0     0.0    0.00041    0.00040     +0.00001   0.00004     0.2
+      6 ms        11     1.1    0.00044    0.00048     -0.00005   0.00005    -1.0
+      6 ms        51     5.1    0.00044    0.00045     -0.00000   0.00006    -0.1
+      6 ms       201    20.1    0.00038    0.00046     -0.00008   0.00004    -2.0
+
+wrote epr_mitigate_balanced.json

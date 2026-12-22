@@ -1,0 +1,13 @@
+calibrate: epr_transport_balanced_rho10.npz  tag=balanced  rho=None  24 independent traces x 100000 steps (T = 10 s), m=4 delay=2, paired
+
+ carrier  tau_H asked   tau_1/e measured   ratio
+     ar1         60 ms           69.55 ms   1.159
+     ar1          6 ms           5.782 ms   0.964
+     ar1        0.6 ms          0.6125 ms   1.021
+     ar1       0.06 ms             0.1 ms   1.667
+     dws         60 ms           64.23 ms   1.071
+     dws          6 ms           6.449 ms   1.075
+     dws        0.6 ms           0.603 ms   1.005
+     dws       0.06 ms             0.1 ms   1.667
+
+wrote epr_calibrate_balanced.json

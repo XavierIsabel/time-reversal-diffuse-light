@@ -98,8 +98,9 @@ null.**
 
 **The requirement is `τ_H ≫ τ_c`, not `τ_H ≫ τ*`.** Sampling faster does not help: within one
 coherence window the number of *independent* samples is `~τ_H/τ_c`, set by the dynamics' own
-correlation time. In-vivo DCS reports speckle decorrelation below 1 ms beyond 2 mm depth in
-mouse brain, and the testbed's `τ_c` is 1 ms — so that ratio is at or below 1.
+correlation time. In vivo, DCS intensity autocorrelations start to decay within about 1–10 µs (E. James and
+P. R. T. Munro, *Sensors* 23, 9338 (2023), doi:10.3390/s23239338), well below 1 ms, and the
+testbed's `τ_c` is 1 ms — so that ratio is below 1.
 
 ---
 

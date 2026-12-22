@@ -194,6 +194,11 @@ which removes the per-depth realisation confound that produced §4.1's residual.
 | 10 | 1.8 | 10 | 615 | 0.059 | 0.44042 | −1.72% | 0.0072 |
 | 15 | 3.1 | 15 | 881 | 0.003 | 0.45126 | +0.70% | 0.0073 |
 | 20 | 4.2 | 20 | 1252 | 0.004 | 0.43853 | −2.14% | 0.0071 |
+| 25 | 5.2 | 25 | 1729 | 0.008 | 0.43937 | −1.96% | 0.0071 |
+
+The ρ = 25 mm row comes from the same run (`verification/data/deep_sweep.json`). Its event count is
+15% above the DPF estimate below (1729 against 1500), so the 6% agreement quoted there holds for
+ρ = 5–20 mm.
 
 **Burial and clinical separation cost nothing.** The deviations are non-monotone and sit in the
 same 1–2% band as §4.1's, i.e. the unexplained residual of §4.1, so the geometric axis adds no error of its own.
@@ -371,7 +376,7 @@ heuristic: **halve the budget and check whether `|U|` moves outside its error ba
   decorrelate, which performs the very ensemble average the estimator exists to avoid — `M_ij`'s
   ensemble mean is zero, as §4.6's pooling note already records. `|U|` decays as `√(τ_H/T)` and then
   floors on the null. The null stays flat throughout, so no false arrow; but at the decorrelation
-  times reported in vivo (below 1 ms beyond 2 mm depth in mouse brain), driven and undriven are
+  times found in vivo (DCS autocorrelations start to decay within about 1–10 µs [5]), driven and undriven are
   indistinguishable.
 - **Shot and read noise absent.** They enter `M_ii(0)` and `M_jj(0)` but not `M_ij(0)`, biasing the
   Gram term up and `|U|` down.
@@ -520,3 +525,6 @@ included here.
    Not read (paywalled).
 3. E. Macé et al., *Nat. Commun.* **10**, 1400 (2019).
 4. Dmochowski & Wolpert, bioRxiv (2026-04-26).
+5. E. James and P. R. T. Munro, "Diffuse correlation spectroscopy: a review of recent advances in
+   parallelisation and depth discrimination techniques", *Sensors* **23**, 9338 (2023),
+   doi:10.3390/s23239338. In vivo, g₂(τ) starts to decay at about 1–10 µs.

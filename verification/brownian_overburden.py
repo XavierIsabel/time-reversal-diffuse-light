@@ -36,7 +36,7 @@ measurement averages over N_eff ~ T / tau_H independent carriers, so
 
 This is NOT a false positive. Brownian motion is reversible, so it adds no arrow -- the alpha = 0
 null must stay at zero throughout. It is signal destruction, and the reported in-vivo speckle decorrelation (
-< 1 ms beyond 2 mm depth in mouse brain) puts the operating point deep inside it.
+in vivo DCS decays start within ~1-10 us, James & Munro 2023) puts the operating point deep inside it.
 
 MITIGATION UNDER TEST. If the damage is "the trace averages over carriers", then window the trace
 at tau_H, compute U per window where the carrier IS frozen, and pool |U| across windows -- exactly

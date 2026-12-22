@@ -13,7 +13,7 @@
     {"tau_H": "60 ms",   "N_eff": 100,   "U_driven": 0.02894, "U_null": 0.00570, "frac_of_frozen": 0.065},
     {"tau_H": "6 ms",    "N_eff": 1000,  "U_driven": 0.01117, "U_null": 0.00516, "frac_of_frozen": 0.025},
     {"tau_H": "1 ms",    "N_eff": 6000,  "U_driven": 0.00841, "U_null": 0.00562, "frac_of_frozen": 0.019,
-     "note": "reported in-vivo value beyond 2 mm depth in mouse brain"},
+     "note": "in vivo DCS autocorrelations start to decay within ~1-10 us (James & Munro, Sensors 23, 9338 (2023)), well below 1 ms"},
     {"tau_H": "0.3 ms",  "N_eff": 20000, "U_driven": 0.00889, "U_null": 0.00626, "frac_of_frozen": 0.020}
   ],
   "mitigation_windowing": [

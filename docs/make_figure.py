@@ -71,7 +71,7 @@ one = [100 * r["diff"] / ar1[0]["diff"] for r in ar1]
 style(b)
 xs = list(range(len(labels)))
 b.axvspan(2.5, 4.4, color=SHADE, zorder=0)
-b.text(3.45, 108, "living tissue\n(under 1 ms)", ha="center", va="top", color=ORANGE, fontsize=14)
+b.text(3.45, 108, "living tissue\n(well under 1 ms)", ha="center", va="top", color=ORANGE, fontsize=14)
 b.plot(xs, two, color=BLUE, lw=3.5, marker="o", ms=11, zorder=3, label="two detectors")
 b.plot(xs, one, color=ORANGE, lw=3.5, marker="s", ms=10, zorder=3, label="one detector")
 b.set_xticks(xs, labels)

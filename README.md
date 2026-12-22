@@ -7,7 +7,7 @@ On the left, the arrow of time in the tissue's motion is still there after the l
 Living tissue is busy. Its motion has a direction, so a film of it played backwards looks wrong. This project asks whether near-infrared light that has scattered through tissue still carries that direction, and whether a measurement could read it. It is a draft paper with the simulations and scripts that check it.
 
 - **The light keeps the arrow.** In simulation, two detectors and one formula recover the direction to within about 2%, under 1.5 to 5 mm of still tissue and with the detectors up to 25 mm from the source.
-- **Moving tissue erases it.** All of this assumes the tissue around the region of interest stays still. Living tissue scrambles the light in under 1 ms, much faster than the arrow can be read.
+- **Moving tissue erases it.** All of this assumes the tissue around the region of interest stays still. In living tissue the speckle starts to scramble within about 1 to 10 µs [^1], far faster than the arrow can be read.
 - **The workarounds tried so far fail.** A method with a single detector and a version of the formula applied over short time windows were both tested. Neither recovers anything once the background moves.
 
 ## How it works
@@ -37,7 +37,7 @@ These are directions to explore, not results. None was tested here.
 
 This is a draft, not a preprint, and it has not been peer reviewed. It has **not been cross-checked** against an independent simulation, in particular the published one by Li, Miao and Tong (J. Opt. Soc. Am. A 43(7), 1125, 2026), which is paywalled and has not been read. Everything is simulation. Nothing has been measured on tissue.
 
-TODO(Xavier): say how it was made (for example "built in 2026 with AI coding agents") if you want that line here.
+The code was built in 2026 with AI coding agents.
 
 ## Credit
 
@@ -71,6 +71,8 @@ uv run python plot_all.py              # the paper's main figures
 ```
 
 Most scripts take seconds to a few minutes. Which ones were rerun, and what they reproduced, is in [paper/README.md](paper/README.md).
+
+[^1]: E. James and P. R. T. Munro, *Sensors* 23, 9338 (2023), [doi:10.3390/s23239338](https://doi.org/10.3390/s23239338). In vivo measurements, the intensity autocorrelation starts to decay at about 1 to 10 µs.
 
 ## License
 

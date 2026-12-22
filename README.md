@@ -1,4 +1,6 @@
-# time-reversal-diffuse-light
+# Does scattered light remember the arrow of time?
+
+`time-reversal-diffuse-light`
 
 ![Left, bar chart. With the light source and detector 5 to 25 mm apart, about 100% of the arrow of time is recovered, and a control with no arrow stays near 0%. Right, line chart. As the background tissue moves faster, from still to 0.06 ms, the recovered arrow drops from 100% to near 0% for both one and two detectors.](docs/arrow-survives-then-disappears.png)
 

@@ -2,8 +2,8 @@ Copyright (c) 2026 Xavier Isabel
 
 This repository is under two licenses.
 
-1. Code (everything under verification/ and pyproject.toml): MIT License.
-2. Text and figures (everything under paper/ and figures/, and README.md): Creative Commons
+1. Code (everything under verification/, docs/make_figure.py and pyproject.toml): MIT License.
+2. Text and figures (everything under paper/ and docs/ except docs/make_figure.py, and README.md): Creative Commons
    Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 
 The data under verification/ (.json, .log, .npz) is released under CC BY 4.0 as well.

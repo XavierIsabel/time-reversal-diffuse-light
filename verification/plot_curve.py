@@ -88,5 +88,5 @@ fig.text(0.006, 0.005, "150 speckle draws per point (3 photon-tally realisations
          "Medium: alpha=0.8, tau_0=3e-4 s, tau_c=1e-3 s.",
          color=INK2, fontsize=7, ha="left")
 fig.tight_layout(rect=(0, 0.035, 1, 0.925))
-fig.savefig("../figures/direction-vs-confusion.png", dpi=200, facecolor=SURFACE)
+fig.savefig("../paper/figures/direction-vs-confusion.png", dpi=200, facecolor=SURFACE)
 print("wrote direction-vs-confusion.png")

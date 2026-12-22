@@ -4,7 +4,7 @@ Companion to `fig-real-transport.png`, which is the OPTICAL axis (mu_s 0.05 -> 2
 surface-tangent geometry). This is the axis that sweep never touched. Reads the JSON written by
 `jtissue/examples/irreversibility_deep.py --json`.
 
-Run: python plot_deep.py deep_sweep.json
+Run: python plot_deep.py   (reads data/deep_sweep.json)
 """
 import json, sys
 import matplotlib
@@ -65,5 +65,5 @@ ax2.set_title("What the geometry actually buys", loc="left")
 ax2.legend(frameon=False, fontsize=8, loc="upper left")
 
 fig.tight_layout()
-fig.savefig("../figures/fig-deep-geometry.png", dpi=170)
-print("wrote ../figures/fig-deep-geometry.png")
+fig.savefig("../paper/figures/fig-deep-geometry.png", dpi=170)
+print("wrote ../paper/figures/fig-deep-geometry.png")

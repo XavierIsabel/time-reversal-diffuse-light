@@ -4,7 +4,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import os
-FIGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "figures")
+FIGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paper", "figures")
 
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e3e2de"
 BLUE, ORANGE = "#2a78d6", "#eb6834"

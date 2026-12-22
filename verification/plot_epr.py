@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FIGS = os.path.join(HERE, "..", "figures")
+FIGS = os.path.join(HERE, "..", "paper", "figures")
 
 
 def load(name):

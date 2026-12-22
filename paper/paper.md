@@ -17,7 +17,7 @@ preprint, and it has not been peer reviewed.**
 > **Not yet cross-checked** against Li, Miao & Tong, *JOSA A* **43**(7), 1125 (2026), the published
 > dynamic electric-field Monte Carlo. That paper is paywalled and has not been read (§8).
 
-Figures are in `figures/`. Every number traces to a script in `verification/` or to the Monte Carlo
+Figures are in `paper/figures/`. Every number traces to a script in `verification/` or to the Monte Carlo
 simulator `jtissue` (W. Boucher), branch `feat/irreversibility` [1].
 
 ---
@@ -161,7 +161,7 @@ one disturbance advecting along it, and six independent source–detector pairs.
 
 ### 4.1 The estimator on real transport
 
-![real transport](../figures/fig-real-transport.png)
+![real transport](figures/fig-real-transport.png)
 
 Four optical depths spanning per-region momentum transfer `Y` from 0.1 to 47. `|U|` lands within
 3% of `0.448132` — a value fixed by the medium constants alone, before any photon is launched — at
@@ -216,7 +216,7 @@ degeneracy, exactly as §4.6 warns. **Do not read a conditioning trend off it.**
 
 ### 4.2 The flow phantom
 
-![flow phantom](../figures/fig-flow-phantom.png)
+![flow phantom](figures/fig-flow-phantom.png)
 
 Here the asymmetry is a consequence of geometry and speed, so the lag is a number the estimator
 cannot invent, and its **linearity in detector separation** is unfakeable by any artefact of finite
@@ -240,7 +240,7 @@ survives many modes even where the magnitude inversion is formally underdetermin
 
 ### 4.3 Recovering the direction
 
-![direction threshold](../figures/fig-direction-threshold.png)
+![direction threshold](figures/fig-direction-threshold.png)
 
 With identical regions the direction is a coin flip (25/50) at design-matrix condition number
 3.4×10¹⁶. **A 10% difference in decorrelation time gives 80% recovery**, saturating near 90% by
@@ -401,7 +401,7 @@ would be false, and this paper does not claim it.
 
 ## 7. A single detector: what it can do, and where it stops
 
-![single detector](../figures/fig-single-detector.png)
+![single detector](figures/fig-single-detector.png)
 
 An energy detector is an *instantaneous* map, `I(t) = F(x_A(t), x_B(t))`. Two theorems follow. An
 instantaneous function of a reversible process is reversible; and a stationary *scalar Gaussian*

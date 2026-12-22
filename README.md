@@ -102,7 +102,14 @@ uv run python plot_all.py              # remake the paper's four main figures in
 uv run python plot_epr.py              # remake the four EPR figures from the frozen JSON
 ```
 
-Scripts that write a result overwrite the frozen JSON next to them, so a run can be compared with `git diff`. The longest take about six minutes on a laptop.
+Scripts that write a result overwrite the frozen JSON next to them, so a run can be compared with `git diff`. Most finish in seconds to a few minutes; the heavier sweeps take 10–15 minutes and `curve.py` longer.
+
+**Checked on 2026-12-22 in a clean `uv` environment** (Python 3.12, numpy, scipy, matplotlib):
+
+- 23 of 26 scripts, plus `epr_real_transport.py gram`, ran to completion.
+- Their JSON matches the frozen files exactly, except the singular coin-flip controls of `direction_test.py` and `tau_threshold.py` (condition number ~10¹⁶). There the count moves with floating-point noise (28/50 instead of 25/50), and every well-conditioned row matches.
+- The regenerated figures match the committed ones.
+- `count_events.py` needs `jtissue` and JAX. `plot_deep.py` needs the deep-sweep table, which is not included yet. `curve.py` did not finish within 15 minutes and was not checked.
 
 ## Scope
 

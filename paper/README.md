@@ -82,7 +82,8 @@ Scripts that write a result overwrite the frozen JSON next to them, so a run can
 - 23 of 26 scripts, plus `epr_real_transport.py gram`, ran to completion.
 - Their JSON matches the frozen files exactly, except the singular coin-flip controls of `direction_test.py` and `tau_threshold.py` (condition number ~10¹⁶). There the count moves with floating-point noise (28/50 instead of 25/50), and every well-conditioned row matches.
 - The regenerated figures match the committed ones.
-- `count_events.py` needs `jtissue` and JAX. `plot_deep.py` needs the deep-sweep table, which is not included yet. `curve.py` did not finish within 15 minutes and was not checked.
+- With the transport outputs now in `data/`, `plot_deep.py` runs, and `epr_real_transport.py stage1` on `data/epr_transport_balanced_rho10.npz` (24 draws) reproduces every number in `epr_stage1_balanced.json` exactly. The other EPR stages use the same loader and were not rerun.
+- `count_events.py` needs `jtissue` and JAX. `curve.py` did not finish within 15 minutes and was not checked.
 
 ## Limits
 
